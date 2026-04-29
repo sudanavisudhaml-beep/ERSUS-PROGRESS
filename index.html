@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ERSUS — Blueprint & Framework</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/500.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050B17;--surf:#090F1E;--card:#0D1525;--card2:#111B2E;
+  --blue:#2563EB;--bl:#3B82F6;--ice:#93C5FD;--sky:#DBEAFE;
+  --teal:#0EA5E9;--tl:#BAE6FD;
+  --amb:#F59E0B;--al:#FEF3C7;
+  --pur:#8B5CF6;--pl:#EDE9FE;
+  --grn:#10B981;--gl:#D1FAE5;
+  --cor:#F43F5E;
+  --tx:#F9FAFB;--sub:#94A3B8;--fnt:#4B5563;
+  --lt:#1E293B;--lm:#334155;--ls:#64748B;--lbg:#F8FAFC;--lc:#FFFFFF;--lb:#E2E8F0;
+  --bd:rgba(255,255,255,0.06);--bb:rgba(37,99,235,0.25);
+  --df:'Plus Jakarta Sans',system-ui,sans-serif;
+  --db:'DM Sans',system-ui,sans-serif;
+}
+html{font-size:16px}body{font-family:var(--db);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:58px;background:rgba(5,11,23,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}
+.nb{font-family:var(--df);font-weight:800;font-size:1rem;color:var(--ice);letter-spacing:-.02em;white-space:nowrap;flex-shrink:0}
+.nb small{font-weight:400;font-size:.62rem;color:var(--fnt);letter-spacing:.04em;text-transform:uppercase;margin-left:8px}
+.tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:var(--db);font-size:.75rem;font-weight:500;color:var(--sub);background:none;border:none;cursor:pointer;padding:0 13px;height:58px;white-space:nowrap;position:relative;transition:color .18s}
+.tab::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:2px;background:var(--bl);transform:scaleX(0);transition:transform .2s}
+.tab:hover{color:var(--tx)}.tab.act{color:var(--ice)}.tab.act::after{transform:scaleX(1)}
+.pg{display:none;padding-top:58px;min-height:100vh;animation:fi .28s ease}.pg.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sec{padding:76px 0}.w{max-width:1140px;margin:0 auto;padding:0 32px}
+.ey{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.st{font-family:var(--df);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.sl{line-height:1.75;max-width:650px}
+
+/* hero */
+.hero{min-height:calc(100vh - 58px);display:flex;align-items:center;padding:60px 0;position:relative;overflow:hidden}
+.hd{position:absolute;inset:0;background-image:radial-gradient(rgba(37,99,235,.12) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+.hg{position:absolute;top:-15%;right:-8%;width:650px;height:650px;border-radius:50%;background:radial-gradient(ellipse,rgba(37,99,235,.09) 0%,transparent 65%);pointer-events:none}
+.hg2{position:absolute;bottom:-15%;left:-4%;width:480px;height:480px;border-radius:50%;background:radial-gradient(ellipse,rgba(14,165,233,.06) 0%,transparent 65%);pointer-events:none}
+.hi{position:relative;z-index:1}
+.hbg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:32px}
+.bg{display:inline-flex;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:100px;border:1px solid}
+.bb{border-color:rgba(59,130,246,.35);color:var(–ice);background:rgba(37,99,235,.08)}
+.bt{border-color:rgba(14,165,233,.35);color:var(–tl);background:rgba(14,165,233,.08)}
+.ba{border-color:rgba(245,158,11,.35);color:#FCD34D;background:rgba(245,158,11,.07)}
+.bg2{border-color:rgba(16,185,129,.35);color:#6EE7B7;background:rgba(16,185,129,.07)}
+.hw{font-family:var(–df);font-weight:800;font-size:clamp(4rem,10vw,8rem);letter-spacing:-.05em;line-height:.9;color:var(–tx);margin-bottom:8px}
+.hs{font-family:var(–df);font-size:clamp(.9rem,2vw,1.2rem);color:var(–sub);margin-bottom:26px}
+.hb{font-size:.98rem;line-height:1.75;color:#CBD5E1;max-width:560px;margin-bottom:36px}
+.hsp{display:inline-block;background:rgba(37,99,235,.08);border:1px solid var(–bb);border-radius:12px;padding:14px 20px;max-width:540px}
+.hsp p{font-size:.86rem;color:var(–sub);line-height:1.65}.hsp strong{color:var(–tx);font-weight:600}
+.hmt{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap}
+.hs2{border-left:2px solid var(–fnt);padding-left:14px}
+.hn{font-family:var(–df);font-weight:800;font-size:1.55rem;color:var(–ice);letter-spacing:-.04em}
+.hl{font-size:.72rem;color:var(–sub)}
+
+/* why */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.wc{background:var(–card);border:1px solid var(–bd);border-radius:15px;padding:26px;transition:border-color .2s}
+.wc:hover{border-color:rgba(255,255,255,.11)}
+.wt{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;margin-bottom:12px;display:inline-block}
+.wc h3{font-family:var(–df);font-weight:700;font-size:.98rem;color:var(–tx);margin-bottom:7px}
+.wc p{font-size:.865rem;color:var(–sub);line-height:1.65}
+
+/* framings */
+.fl{display:flex;flex-direction:column;gap:14px;margin-top:44px}
+.fr{border-radius:15px;padding:28px 32px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border:1px solid;transition:transform .18s}
+.fr:hover{transform:translateX(3px)}
+.fl2{font-family:var(–df);font-weight:800;font-size:3rem;letter-spacing:-.05em;line-height:1;opacity:.22}
+.fb h3{font-family:var(–df);font-weight:700;font-size:1rem;margin-bottom:5px}
+.fb p{font-size:.86rem;line-height:1.6;opacity:.78}
+.fs{font-family:var(–df);font-size:.78rem;font-weight:700;font-style:italic;opacity:.65;text-align:right;white-space:nowrap}
+.fa{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.2);color:var(–sky)}
+.fb2{background:rgba(14,165,233,.07);border-color:rgba(14,165,233,.2);color:var(–tl)}
+.fc2{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:#FDE68A}
+.fd{background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.2);color:#DDD6FE}
+
+/* fundamentals */
+.fh{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-bottom:44px;align-items:start}
+.fq{background:rgba(37,99,235,.08);border:1px solid var(–bb);border-radius:13px;padding:20px;margin-top:18px}
+.fq p{font-size:.86rem;color:var(–ice);line-height:1.7;font-style:italic}
+.fq cite{font-style:normal;font-size:.7rem;color:var(–sub);margin-top:7px;display:block}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.fc3{background:var(–card);border:1px solid var(–bd);border-radius:11px;padding:15px;transition:border-color .18s,background .18s}
+.fc3:hover{background:var(–card2);border-color:rgba(147,197,253,.18)}
+.fn{font-family:var(–df);font-weight:800;font-size:.62rem;letter-spacing:.06em;color:var(–ice);background:rgba(37,99,235,.12);display:inline-block;padding:2px 7px;border-radius:5px;margin-bottom:7px}
+.fc3 h4{font-size:.83rem;font-weight:600;color:var(–tx);margin-bottom:5px;line-height:1.3}
+.fc3 p{font-size:.76rem;color:var(–sub);line-height:1.5}
+
+/* domains */
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px;margin-top:44px}
+.dc{background:var(–lc);border:1px solid var(–lb);border-radius:13px;padding:20px;transition:box-shadow .2s}
+.dc:hover{box-shadow:0 4px 22px rgba(0,0,0,.08)}
+.db2{height:3px;border-radius:2px;margin-bottom:14px}
+.dn{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(–ls);margin-bottom:5px}
+.dc h3{font-family:var(–df);font-weight:700;font-size:.9rem;color:var(–lt);margin-bottom:7px}
+.dc p{font-size:.8rem;color:var(–ls);line-height:1.6}
+
+/* intelligence */
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:44px}
+.ii{background:var(–card);border:1px solid var(–bd);border-radius:11px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.ii:hover{border-color:rgba(147,197,253,.18)}
+.id2{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ii h4{font-family:var(–df);font-weight:700;font-size:.86rem;color:var(–tx);margin-bottom:3px}
+.ii p{font-size:.76rem;color:var(–sub);line-height:1.5}
+.ic{background:rgba(37,99,235,.08);border:1px solid var(–bb);border-radius:11px;padding:18px 22px;margin-top:22px;font-size:.88rem;color:var(–ice);line-height:1.7;font-style:italic}
+
+/* impact */
+.ipg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:15px;margin-top:44px}
+.ipc{background:var(–lc);border:1px solid var(–lb);border-radius:15px;padding:26px;border-top:3px solid}
+.ipc h3{font-family:var(–df);font-weight:800;font-size:.96rem;color:var(–lt);margin-bottom:9px}
+.ipc p{font-size:.85rem;color:var(–ls);line-height:1.65}
+.ipv{font-family:var(–df);font-weight:800;font-size:1.75rem;letter-spacing:-.04em;margin-bottom:4px;line-height:1}
+.ipc2{background:var(–lt);border-radius:13px;padding:20px 24px;margin-top:22px}
+.ipc2 p{font-size:.88rem;color:var(–lbg);line-height:1.7}.ipc2 strong{color:var(–sky)}
+
+/* workstreams */
+.wa{display:flex;align-items:center;margin-bottom:40px;background:var(–card);border:1px solid var(–bd);border-radius:14px;padding:18px 22px;overflow-x:auto;gap:0}
+.wai{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:130px;padding:0 6px;flex:1}
+.wab{border-radius:9px;padding:7px 9px;font-size:.68rem;font-weight:700;color:#fff;width:100%;margin-bottom:5px;line-height:1.3}
+.wal{font-size:.62rem;color:var(–sub)}
+.war{color:var(–fnt);font-size:.9rem;padding:0 3px;flex-shrink:0;margin-top:-18px}
+.wl{display:flex;flex-direction:column;gap:9px}
+.wk{background:var(–card);border:1px solid var(–bd);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.wk:hover{border-color:rgba(255,255,255,.11)}.wk.op{border-color:var(–bb)}
+.wkh{display:flex;align-items:center;gap:14px;padding:16px 20px;user-select:none}
+.wkb{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:var(–df);font-weight:800;font-size:.72rem;flex-shrink:0}
+.wki{flex:1}.wki h3{font-family:var(–df);font-weight:700;font-size:.93rem;color:var(–tx)}
+.wki p{font-size:.73rem;color:var(–sub);margin-top:2px;font-style:italic}
+.wkc{color:var(–fnt);font-size:.76rem;transition:transform .3s;flex-shrink:0}
+.wk.op .wkc{transform:rotate(180deg);color:var(–ice)}
+.wkd{max-height:0;overflow:hidden;transition:max-height .42s ease}.wk.op .wkd{max-height:680px}
+.wkin{padding:0 20px 20px}
+.wkm{background:rgba(147,197,253,.06);border-left:3px solid var(–bl);padding:9px 13px;border-radius:0 7px 7px 0;margin-bottom:16px;font-size:.78rem;color:var(–ice);line-height:1.55;font-style:italic}
+.wkco{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.wct{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(–sub);margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid var(–bd)}
+.wts{display:flex;flex-wrap:wrap;gap:4px}
+.wt2{font-size:.66rem;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid var(–bd);color:var(–sub)}
+.wo{display:flex;flex-direction:column;gap:0}
+.woi{font-size:.76rem;color:var(–sub);padding:5px 0;border-bottom:1px solid var(–bd);display:flex;gap:7px;align-items:flex-start}
+.woi:last-child{border-bottom:none}
+.wod{width:5px;height:5px;border-radius:50%;background:var(–grn);flex-shrink:0;margin-top:5px}
+.wqb{background:rgba(37,99,235,.06);border:1px solid var(–bb);border-radius:9px;padding:11px 13px}
+.wqb p{font-size:.76rem;color:#93C5FD;line-height:1.6}
+.wqb strong{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(–sub);margin-bottom:5px}
+
+/* timeline */
+.tnow{background:var(–card);border:1px solid rgba(37,99,235,.3);border-radius:15px;padding:22px 26px;margin-bottom:36px;border-left:4px solid var(–bl)}
+.tnl{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(–ice);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.tnd{width:7px;height:7px;border-radius:50%;background:var(–ice);animation:bl 1.5s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+.tnow h3{font-family:var(–df);font-weight:700;font-size:1.05rem;color:var(–tx);margin-bottom:11px}
+.tag{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px}
+.ta{border-radius:9px;padding:11px 13px;font-size:.78rem}
+.ta.dn2{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#6EE7B7}
+.ta.cr{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.3);color:var(–ice)}
+.ta.nx{background:rgba(255,255,255,.03);border:1px solid var(–bd);color:var(–sub)}
+.tas{font-size:.58rem;font-weight:700;letter-spacing:.08em;margin-bottom:3px;opacity:.75}
+.phs{display:flex;flex-direction:column;position:relative;margin-top:44px}
+.phs::before{content:’’;position:absolute;left:26px;top:18px;bottom:18px;width:2px;background:linear-gradient(to bottom,var(–grn),var(–bl),var(–pur),#4B5563)}
+.phi{display:flex;gap:18px;align-items:flex-start;padding:18px 0}
+.phd{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:4px;position:relative;z-index:1;border:3px solid var(–bg)}
+.phd.dn2{background:var(–grn)}.phd.cr{background:var(–bl);box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.phd.nx{background:var(–fnt)}.phd.ft{background:rgba(255,255,255,.1);border-color:var(–fnt)}
+.phb{flex:1;background:var(–card);border:1px solid var(–bd);border-radius:13px;padding:16px 20px}
+.phb.cp{border-color:rgba(37,99,235,.3)}
+.phm{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(–sub);margin-bottom:5px}
+.phb h3{font-family:var(–df);font-weight:700;font-size:.92rem;color:var(–tx);margin-bottom:5px}
+.phb p{font-size:.8rem;color:var(–sub);line-height:1.55}
+.pps{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.pp{font-size:.62rem;font-weight:600;padding:2px 8px;border-radius:100px;background:rgba(255,255,255,.05);color:var(–sub);border:1px solid var(–bd)}
+.pp.dn2{background:rgba(16,185,129,.1);color:#6EE7B7;border-color:rgba(16,185,129,.2)}
+.pp.cr{background:rgba(37,99,235,.1);color:var(–ice);border-color:var(–bb)}
+
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:44px}
+.rc{border-radius:13px;padding:20px;border:1px solid}
+.rc h4{font-family:var(–df);font-weight:700;font-size:.86rem;margin-bottom:7px;color:var(–lt)}
+.rc p{font-size:.77rem;line-height:1.6;color:var(–ls)}
+.ry{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;opacity:.65}
+.r1{background:#F0FDF9;border-color:#6EE7B7;color:var(–lt)}
+.r1 .ry{color:#065F46}
+.r2{background:#EFF6FF;border-color:#93C5FD;color:var(–lt)}
+.r2 .ry{color:#1E40AF}
+.r3{background:#F5F3FF;border-color:#C4B5FD;color:var(–lt)}
+.r3 .ry{color:#5B21B6}
+.r4{background:#F8FAFC;border-color:#CBD5E1;color:var(–lt)}
+.r4 .ry{color:#374151}
+
+@media(max-width:900px){
+.wg,.fl .fr,.fh,.wkco,.rg{grid-template-columns:1fr}
+.fr{grid-template-columns:auto 1fr}.fs{display:none}
+.ig{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){.w{padding:0 18px}.fg{grid-template-columns:1fr}.rg{grid-template-columns:1fr 1fr}.hw{font-size:3.4rem}}
+</style>
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nb">ERSUS <small>Blueprint 2026</small></div>
+  <div class="tabs">
+    <button class="tab act" data-pg="ov">Overview</button>
+    <button class="tab" data-pg="fw">Framework</button>
+    <button class="tab" data-pg="in">Intelligence</button>
+    <button class="tab" data-pg="im">Business Impact</button>
+    <button class="tab" data-pg="bd">Build — IT</button>
+    <button class="tab" data-pg="tl">Status &amp; Roadmap</button>
+  </div>
+</nav>
+
+<!-- ── PAGE: OVERVIEW ── -->
+
+<div id="pg-ov" class="pg on">
+
+  <div class="hero" style="background:var(--bg)">
+    <div class="hd"></div><div class="hg"></div><div class="hg2"></div>
+    <div class="w hi">
+      <div class="hbg">
+        <span class="bg bb">Digital EnMS Backbone</span>
+        <span class="bg bt">Operational Intelligence</span>
+        <span class="bg ba">Business Optimization</span>
+        <span class="bg bg2">Scalable Governance</span>
+      </div>
+      <div class="hw">ERSUS</div>
+      <div class="hs">ESG Ready Smart Utility System · Astra Energy &amp; Utility Intelligence Platform</div>
+      <p class="hb">ERSUS adalah platform intelligence energi dan utilitas Astra yang mewujudkan Sistem Manajemen Energi perusahaan ke dalam satu platform digital — untuk memantau, menganalisis, mengendalikan, dan meningkatkan kinerja energi secara berkelanjutan di seluruh aset.</p>
+      <div class="hsp"><p>ERSUS tidak dibangun hanya untuk <strong>memonitor energi</strong>. ERSUS dibangun untuk <strong>menurunkan biaya operasional</strong>, meningkatkan keandalan aset, mengoptimalkan keputusan maintenance dan kapasitas, serta menciptakan tata kelola energi yang scalable.</p></div>
+      <div class="hmt">
+        <div class="hs2"><div class="hn">17</div><div class="hl">Fundamental ERSUS</div></div>
+        <div class="hs2"><div class="hn">6</div><div class="hl">Workstream Build</div></div>
+        <div class="hs2"><div class="hn">7</div><div class="hl">Domain Data Utama</div></div>
+        <div class="hs2"><div class="hn">4</div><div class="hl">Peran Strategis</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--surf)">
+    <div class="w">
+      <div class="ey" style="color:var(--bl)">Problem Statement</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">Mengapa ERSUS harus ada</h2>
+      <p class="sl" style="color:var(--sub)">Banyak organisasi sudah memiliki data energi, tetapi belum memiliki sistem yang mampu mengubah data tersebut menjadi keputusan yang menurunkan biaya, menjaga operasi, dan memperkuat governance.</p>
+      <div class="wg">
+        <div class="wc"><div class="wt" style="background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);color:var(--tl)">Masalah 01</div><h3>Monitoring masih pasif</h3><p>Data tersedia, tetapi belum cukup membantu memprioritaskan tindakan, mendeteksi risiko, atau mengarahkan intervensi. Kita melihat angka — bukan insight yang bisa ditindaklanjuti.</p></div>
+        <div class="wc"><div class="wt" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#FCD34D">Masalah 02</div><h3>Keputusan masih human-dependent</h3><p>Pemborosan, idle operation, dan anomali baru terlihat setelah menimbulkan dampak. Tidak ada early warning system yang terstruktur dan otomatis.</p></div>
+        <div class="wc"><div class="wt" style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);color:#C4B5FD">Masalah 03</div><h3>Data belum jadi management intelligence</h3><p>Konsumsi energi belum terhubung dengan baseline, maintenance precision, redundancy, atau right-sizing decision yang dapat diaudit dan dibuktikan.</p></div>
+        <div class="wc"><div class="wt" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:#FDA4AF">Masalah 04</div><h3>Kompleksitas aset terus meningkat</h3><p>Semakin beragam jenis aset dan lokasi, semakin dibutuhkan platform standar, scalable, dan lintas site — bukan solusi per gedung yang terfragmentasi.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--bg)">
+    <div class="w">
+      <div class="ey" style="color:var(--ice)">4 Peran Strategis</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">ERSUS bukan dashboard.<br>ERSUS adalah sistem.</h2>
+      <p class="sl" style="color:var(--sub)">Empat framing ini adalah cara paling tepat untuk memahami apa yang ERSUS lakukan — dan mengapa ia harus dibangun dengan arsitektur yang lebih dalam dari sekadar visualisasi data.</p>
+      <div class="fl">
+        <div class="fr fa"><div class="fl2">A</div><div class="fb"><h3>Digital EnMS Backbone</h3><p>ERSUS adalah tulang punggung digital sistem manajemen energi perusahaan. Ia menerjemahkan EnMS menjadi sistem yang bisa dijalankan, dipantau, dan ditingkatkan secara nyata.</p></div><div class="fs">"ERSUS makes Energy Management<br>System executable."</div></div>
+        <div class="fr fb2"><div class="fl2">B</div><div class="fb"><h3>Operational Intelligence System</h3><p>ERSUS membaca perilaku energi dan kondisi operasi secara menyeluruh — status aset, beban, alarm, mode, dan konteks — bukan sekadar melihat angka konsumsi bulanan.</p></div><div class="fs">"ERSUS turns energy and asset signals<br>into operational intelligence."</div></div>
+        <div class="fr fc2"><div class="fl2">C</div><div class="fb"><h3>Business Optimization Engine</h3><p>ERSUS harus menghasilkan nilai bisnis langsung: saving OPEX, reliability aset, maintenance precision, right-sizing investasi, dan resilience operasional yang terukur.</p></div><div class="fs">"ERSUS converts energy visibility<br>into measurable business value."</div></div>
+        <div class="fr fd"><div class="fl2">D</div><div class="fb"><h3>Governance &amp; Continuous Improvement</h3><p>ERSUS adalah platform yang mendukung reporting, audit trail, management review, corrective action, dan standardisasi lintas aset untuk perbaikan berkelanjutan.</p></div><div class="fs">"ERSUS institutionalizes energy<br>governance across Astra assets."</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: FRAMEWORK ── -->
+
+<div id="pg-fw" class="pg">
+  <div class="sec" style="background:var(--bg)">
+    <div class="w">
+      <div class="ey" style="color:var(--ice)">Landasan Konseptual</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">17 Fundamental ERSUS</h2>
+      <div class="fh">
+        <div>
+          <p class="sl" style="color:var(--sub);margin-bottom:18px">17 prinsip ini adalah fondasi konseptual yang memastikan ERSUS tidak hanya menjadi alat monitoring — tetapi menjadi sistem yang menjawab masalah bisnis yang sesungguhnya. Konsisten dengan standar <strong style="color:var(--tx)">EnMS / ISO 50001</strong>.</p>
+          <div class="fq"><p>"ERSUS adalah perwujudan digital dari Sistem Manajemen Energi perusahaan yang mengubah data energi, status aset, dan konteks operasi menjadi intelligence, tindakan, dan keputusan bisnis untuk menurunkan biaya, meningkatkan reliability, dan memperkuat governance lintas aset."</p><cite>— Kalimat Penutup Blueprint ERSUS</cite></div>
+        </div>
+        <div>
+          <p style="font-size:.8rem;color:var(--sub);line-height:1.7;margin-bottom:14px">Kerangka ini mencakup seluruh elemen EnMS: konteks organisasi, leadership, risk-opportunity, energy review, SEU, EnPI, EnB, target, operasi, evaluasi, corrective action, dan continual improvement.</p>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:9px 13px;font-size:.78rem;color:var(--sub)"><strong style="color:var(--ice)">Leadership:</strong> Baca F-01, F-02, F-03, F-17 — business case utama.</div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:9px 13px;font-size:.78rem;color:var(--sub)"><strong style="color:var(--tl)">IT/Dev:</strong> Baca F-05 sampai F-16 — ini yang menentukan apa yang harus dibangun.</div>
+          </div>
+        </div>
+      </div>
+      <div class="fg">
+        <div class="fc3"><div class="fn">F-01</div><h4>Digital Layer EnMS</h4><p>ERSUS bukan alat monitoring biasa. Ini adalah digital layer yang membuat EnMS dapat dijalankan, diukur, dan ditingkatkan secara nyata.</p></div>
+        <div class="fc3"><div class="fn">F-02</div><h4>Optimasi OPEX &amp; Keandalan</h4><p>Tujuan utama: turunkan biaya energi, tingkatkan efisiensi operasi, jaga continuity. Manfaat bisnis langsung harus menjadi bahasa utama.</p></div>
+        <div class="fc3"><div class="fn">F-03</div><h4>Mulai dari Konteks Bisnis</h4><p>ERSUS berangkat dari tujuan bisnis, proses inti, risiko operasi, stakeholder, scope, dan boundary — bukan dari daftar sensor atau dashboard.</p></div>
+        <div class="fc3"><div class="fn">F-04</div><h4>Energi sebagai Sistem Lintas Aset</h4><p>Energi bukan hanya listrik — fuel, steam, heat, compressed air. Relevan untuk gedung, pabrik, warehouse, workshop, dan site lain.</p></div>
+        <div class="fc3"><div class="fn">F-05</div><h4>Pemetaan Aliran &amp; Pola Energi</h4><p>Energi apa dipakai, di mana dipakai, oleh proses apa, dan dalam pola operasi seperti apa — ini yang harus bisa dijawab ERSUS.</p></div>
+        <div class="fc3"><div class="fn">F-06</div><h4>Identifikasi SEU</h4><p>ERSUS wajib menunjukkan area, proses, atau aset dengan penggunaan energi dominan dan potensi penghematan tertinggi — inti dari energy review.</p></div>
+        <div class="fc3"><div class="fn">F-07</div><h4>Baca Status Operasi</h4><p>ERSUS harus tahu apakah aset sedang running, standby, idle, trip, overloaded, underloaded, duty, atau backup — bukan hanya angka konsumsi.</p></div>
+        <div class="fc3"><div class="fn">F-08</div><h4>7 Domain Data Utama</h4><p>Consumption, operating status, load &amp; utilization, asset health, safety &amp; critical alarm, maintenance state, dan operational context.</p></div>
+        <div class="fc3"><div class="fn">F-09</div><h4>EnPI &amp; Baseline yang Valid</h4><p>Normalisasi konsumsi terhadap driver operasional. Bangun EnPI dan EnB agar saving atau deviasi bisa dibuktikan secara objektif.</p></div>
+        <div class="fc3"><div class="fn">F-10</div><h4>Temukan Pemborosan Tersembunyi</h4><p>Idle load, leakage, hidden loss, mismatch supply-demand, dan abnormal utility spikes yang sebelumnya tidak terlihat.</p></div>
+        <div class="fc3"><div class="fn">F-11</div><h4>Bedakan Over &amp; Under-Maintenance</h4><p>Lihat aset yang terlalu sering diintervensi tanpa nilai tambah, dan aset yang kurang dirawat tetapi berisiko failure.</p></div>
+        <div class="fc3"><div class="fn">F-12</div><h4>Predictive Maintenance</h4><p>Perubahan pola energi, alarm, runtime, dan parameter kondisi diterjemahkan menjadi sinyal dini penurunan performa aset.</p></div>
+        <div class="fc3"><div class="fn">F-13</div><h4>Evaluasi Kapasitas &amp; Redundancy</h4><p>Apakah genset terlalu banyak? Apakah chiller oversized? Data aktual ERSUS menjawab ini dengan bukti yang bisa diaudit.</p></div>
+        <div class="fc3"><div class="fn">F-14</div><h4>Operational Control Nyata</h4><p>Schedule optimization, setpoint optimization, load balancing, standby-duty logic, idle shutdown, dan dispatch prioritas.</p></div>
+        <div class="fc3"><div class="fn">F-15</div><h4>Keputusan Desain &amp; Pengadaan</h4><p>Data ERSUS dipakai untuk memutuskan: tambah aset atau tidak, retrofit atau tidak, spesifikasi ideal seperti apa.</p></div>
+        <div class="fc3"><div class="fn">F-16</div><h4>Informasi Siap Governance</h4><p>Performance report, compliance review, audit trail, management review, corrective action, dan bukti continual improvement dari satu sumber.</p></div>
+        <div class="fc3"><div class="fn">F-17</div><h4>Ukur dari Dampak Bisnis</h4><p>ERSUS dianggap berhasil bila membantu menurunkan OPEX, menekan pemborosan, meningkatkan availability, dan kualitas keputusan operasional.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--lbg)">
+    <div class="w">
+      <div class="ey" style="color:var(--blue)">7 Domain Data</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);color:var(--lt);margin-bottom:11px">Apa yang ERSUS baca</h2>
+      <p class="sl" style="color:var(--ls)">ERSUS membaca sistem energi dan operasional secara menyeluruh. Tujuh domain ini menjadi sumber data utama yang membentuk seluruh intelligence ERSUS.</p>
+      <div class="dg">
+        <div class="dc"><div class="db2" style="background:#2563EB"></div><div class="dn">Domain 01</div><h3>Energy &amp; Utility Consumption</h3><p>Energi dan utilitas yang dipakai oleh aset, proses, atau area — listrik, air, fuel, compressed air, steam per lokasi dan waktu.</p></div>
+        <div class="dc"><div class="db2" style="background:#0EA5E9"></div><div class="dn">Domain 02</div><h3>Operating Status</h3><p>Status operasi real-time: running, standby, idle, trip, duty, backup, overloaded, underloaded. Konteks di balik angka konsumsi.</p></div>
+        <div class="dc"><div class="db2" style="background:#F59E0B"></div><div class="dn">Domain 03</div><h3>Load &amp; Utilization</h3><p>Beban aktual, utilisasi kapasitas, dan distribusi beban antar aset — untuk mendeteksi mismatch antara supply dan demand.</p></div>
+        <div class="dc"><div class="db2" style="background:#8B5CF6"></div><div class="dn">Domain 04</div><h3>Asset Condition &amp; Health</h3><p>Parameter performa dan gejala degradasi aset — temperatur, tekanan, vibrasi, runtime, dan fault pattern yang terukur.</p></div>
+        <div class="dc"><div class="db2" style="background:#F43F5E"></div><div class="dn">Domain 05</div><h3>Safety &amp; Critical Alarm</h3><p>Alarm, interlock, dan kondisi abnormal yang memengaruhi keselamatan dan continuity operasional secara langsung.</p></div>
+        <div class="dc"><div class="db2" style="background:#10B981"></div><div class="dn">Domain 06</div><h3>Maintenance State</h3><p>Status pemeliharaan, histori intervensi, dan ketepatan frekuensi maintenance — untuk mendeteksi over dan under-maintenance.</p></div>
+        <div class="dc"><div class="db2" style="background:#6366F1"></div><div class="dn">Domain 07</div><h3>Operational Context</h3><p>Driver operasional: produksi, okupansi, jadwal, event, cuaca, dan mode operasi yang memengaruhi pola konsumsi energi.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: INTELLIGENCE ── -->
+
+<div id="pg-in" class="pg">
+  <div class="sec" style="background:var(--bg)">
+    <div class="w">
+      <div class="ey" style="color:var(--ice)">Analytical Capabilities</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">Apa yang ERSUS analisis</h2>
+      <p class="sl" style="color:var(--sub);margin-bottom:44px">ERSUS mengubah sinyal dan data dari 7 domain menjadi management intelligence yang dapat ditindaklanjuti. Bukan sekadar laporan — melainkan keputusan yang didukung data dan dapat dieksekusi.</p>
+      <div class="ig">
+        <div class="ii"><div class="id2" style="background:#2563EB"></div><div><h4>Significant Energy Use (SEU)</h4><p>Identifikasi area, proses, atau equipment yang berkontribusi dominan terhadap total konsumsi — dasar dari seluruh prioritasi tindakan ERSUS.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#0EA5E9"></div><div><h4>Energy Performance Indicator (EnPI)</h4><p>Indikator kinerja energi yang dinormalisasi terhadap driver operasional — memungkinkan perbandingan yang adil antar periode, antar site, antar kondisi operasi.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#10B981"></div><div><h4>Energy Baseline (EnB)</h4><p>Baseline konsumsi energi yang valid per asset/site/process — referensi untuk membuktikan improvement atau mendeteksi deviasi secara objektif.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#F59E0B"></div><div><h4>Actual vs Baseline Deviation</h4><p>Perbandingan konsumsi aktual terhadap baseline — untuk mendeteksi secara dini apakah konsumsi berjalan sesuai target atau menyimpang.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#F43F5E"></div><div><h4>Anomaly &amp; Hidden Waste Detection</h4><p>Deteksi konsumsi abnormal, idle load, leakage, dan pola tidak normal — pemborosan yang sebelumnya tidak terlihat karena tidak ada sistem yang membacanya.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#8B5CF6"></div><div><h4>Idle Load &amp; Excessive Consumption</h4><p>Identifikasi equipment yang terus mengonsumsi energi saat tidak diperlukan — area paling cepat untuk quick win penghematan.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#6366F1"></div><div><h4>Over &amp; Under-Maintenance Detection</h4><p>Bandingkan frekuensi maintenance dengan kondisi aset aktual — temukan yang terlalu sering diintervensi dan yang berisiko karena kurang dirawat.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#EC4899"></div><div><h4>Predictive Maintenance Signals</h4><p>Perubahan pola energi, runtime, alarm frekuensi, dan parameter kondisi diterjemahkan menjadi sinyal dini penurunan performa sebelum failure terjadi.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#14B8A6"></div><div><h4>Redundancy &amp; Capacity Adequacy</h4><p>Evaluasi apakah kapasitas aset masih proporsional terhadap kebutuhan aktual dan risiko bisnis — dasar keputusan right-sizing dan investasi aset.</p></div></div>
+        <div class="ii"><div class="id2" style="background:#F97316"></div><div><h4>Improvement Priority Ranking</h4><p>Peringkat peluang perbaikan berdasarkan potensi saving, kemudahan implementasi, dan dampak risiko — sehingga tim tahu harus mulai dari mana.</p></div></div>
+      </div>
+      <div class="ic">Dengan analisis ini, ERSUS membantu organisasi mengetahui bukan hanya <em>apa yang boros</em>, tetapi juga <em>mengapa itu terjadi</em> dan <em>apa yang paling layak diperbaiki lebih dulu</em> — dalam bahasa yang bisa langsung ditindaklanjuti di lapangan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: BUSINESS IMPACT ── -->
+
+<div id="pg-im" class="pg">
+  <div class="sec" style="background:var(--lbg)">
+    <div class="w">
+      <div class="ey" style="color:var(--blue)">Nilai Bisnis</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);color:var(--lt);margin-bottom:11px">Dampak yang harus terukur</h2>
+      <p class="sl" style="color:var(--ls)">Nilai ERSUS harus terbaca langsung dalam bahasa bisnis. Bukan dalam bahasa teknologi — dalam bahasa yang dapat diukur dan dipertanggungjawabkan kepada Direksi.</p>
+      <div class="ipg">
+        <div class="ipc" style="border-top-color:#2563EB"><div class="ipv" style="color:#2563EB">OPEX ↓</div><h3>OPEX Optimization</h3><p>ERSUS membantu menurunkan biaya energi dan utilitas dengan menghilangkan idle load, leakage, hidden waste, dan mismatch antara supply dan demand yang selama ini tidak terlihat karena tidak ada sistem yang mendeteksinya secara otomatis.</p></div>
+        <div class="ipc" style="border-top-color:#10B981"><div class="ipv" style="color:#10B981">R&amp;M ↑ Tepat</div><h3>Maintenance Budget Precision</h3><p>ERSUS membantu mengurangi intervensi maintenance yang tidak perlu (over-maintenance) sekaligus mendeteksi aset yang mulai memburuk sebelum failure terjadi — sehingga budget R&amp;M lebih tepat sasaran.</p></div>
+        <div class="ipc" style="border-top-color:#F59E0B"><div class="ipv" style="color:#F59E0B">Aset Tepat</div><h3>Asset Right-Sizing</h3><p>ERSUS membantu melihat apakah kapasitas aset masih proporsional terhadap kebutuhan aktual dan risiko bisnis. Apakah genset terlalu banyak? Apakah chiller oversized? Data aktual ERSUS menjawab dengan bukti yang dapat diaudit.</p></div>
+        <div class="ipc" style="border-top-color:#8B5CF6"><div class="ipv" style="color:#8B5CF6">SDM Leverage</div><h3>Workforce &amp; Productivity</h3><p>ERSUS mengurangi ketergantungan pada pemantauan manual melalui alert otomatis, prioritization, dan automation bertahap — membebaskan SDM dari pekerjaan repetitif untuk fokus pada pekerjaan bernilai tinggi.</p></div>
+        <div class="ipc" style="border-top-color:#0EA5E9"><div class="ipv" style="color:#0EA5E9">Audit-Ready</div><h3>Governance &amp; Investment Quality</h3><p>ERSUS meningkatkan kualitas keputusan retrofit, replacement, pengadaan, redundancy, dan investasi aset melalui data yang valid, audit trail yang lengkap, dan laporan yang siap untuk management review.</p></div>
+      </div>
+      <div class="ipc2"><p><strong>Business Value Line:</strong> Sebelum ERSUS, banyak pemborosan, inefisiensi, dan ketidaktepatan keputusan aset tidak terlihat — bukan karena tidak ada, tetapi karena tidak ada sistem yang menangkapnya. Dengan ERSUS, potensi penghematan dan penghindaran biaya dapat ditangkap dan <strong>dikelola secara sistematis</strong>, bukan hanya dilaporkan setelah terjadi.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: BUILD — IT ── -->
+
+<div id="pg-bd" class="pg">
+  <div class="sec" style="background:var(--bg)">
+    <div class="w">
+      <div class="ey" style="color:var(--ice)">Build Architecture — Tim IT Development</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">6 Workstream ERSUS</h2>
+      <p class="sl" style="color:var(--sub);margin-bottom:30px">Workstream adalah jembatan antara fundamental dan build. Tanpa workstream yang jelas, tim development tidak tahu harus memecah konsep menjadi modul, integrasi, data model, analytic logic, dan output sistem. Klik setiap workstream untuk detail lengkap.</p>
+      <div class="wa">
+        <div class="wai"><div class="wab" style="background:#2563EB">WS1<br>Context &amp;<br>Scope</div><div class="wal">Fondasi sistem</div></div>
+        <div class="war">→</div>
+        <div class="wai"><div class="wab" style="background:#0EA5E9">WS2<br>Data<br>Foundation</div><div class="wal">Fondasi data</div></div>
+        <div class="war">→</div>
+        <div class="wai"><div class="wab" style="background:#F59E0B">WS3<br>Energy<br>Intelligence</div><div class="wal">EnPI + SEU + baseline</div></div>
+        <div class="war">+</div>
+        <div class="wai"><div class="wab" style="background:#8B5CF6">WS4<br>Asset Health<br>+ Maintenance</div><div class="wal">Predictive layer</div></div>
+        <div class="war">+</div>
+        <div class="wai"><div class="wab" style="background:#10B981">WS5<br>Optimization<br>+ Action</div><div class="wal">Decision support</div></div>
+        <div class="war">→</div>
+        <div class="wai"><div class="wab" style="background:#F43F5E">WS6<br>Governance<br>+ Reporting</div><div class="wal">Management layer</div></div>
+      </div>
+      <div class="wl">
+
+```
+    <div class="wk" data-i="0">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(37,99,235,.12);color:var(--ice)">WS1</div>
+        <div class="wki"><h3>EnMS Context, Scope &amp; Asset Profiling</h3><p>Mandat: membangun fondasi sistem — bukan langsung fitur</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun peta sistem energi perusahaan — scope, boundary, asset criticality, SEU kandidat, dan risk profile per site. Langkah pertama sebelum satu baris kode pun ditulis.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Scope definition</span><span class="wt2">Boundary mapping</span><span class="wt2">Asset classification</span><span class="wt2">Critical load map</span><span class="wt2">Critical asset map</span><span class="wt2">Risk profile</span><span class="wt2">Redundancy logic</span><span class="wt2">Stakeholder map</span><span class="wt2">Use-case mapping</span><span class="wt2">SEU candidate list</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Peta sistem energi perusahaan</div><div class="woi"><div class="wod"></div>Daftar asset class &amp; criticality</div><div class="woi"><div class="wod"></div>Daftar critical utilities per site</div><div class="woi"><div class="wod"></div>Daftar SEU prioritas</div><div class="woi"><div class="wod"></div>Risk-based asset profile</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Area mana yang paling penting? Aset mana yang paling kritikal? Di mana potensi waste dan risk terbesar? Apa scope sistem yang harus dibangun pertama?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="wk" data-i="1">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(14,165,233,.12);color:var(--tl)">WS2</div>
+        <div class="wki"><h3>Data Foundation &amp; Integration</h3><p>Mandat: membangun fondasi data — ERSUS membaca sistem, bukan sekadar alat</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun unified data layer yang mengintegrasikan semua sumber — meter, sensor, BMS, SCADA, PLC, hingga manual input — ke dalam satu model data yang konsisten.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Data model energi</span><span class="wt2">Data tag standard</span><span class="wt2">Meter integration</span><span class="wt2">Sensor integration</span><span class="wt2">BMS/SCADA/PLC</span><span class="wt2">Manual input</span><span class="wt2">Status data</span><span class="wt2">Load &amp; runtime</span><span class="wt2">Alarm &amp; fault code</span><span class="wt2">Context driver</span><span class="wt2">Data quality check</span><span class="wt2">Time-series storage</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Unified energy data layer</div><div class="woi"><div class="wod"></div>Master data asset</div><div class="woi"><div class="wod"></div>Event &amp; state data structure</div><div class="woi"><div class="wod"></div>Integration map &amp; API spec</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Data apa yang kita butuhkan? Sistem existing apa yang harus diintegrasikan? State apa saja yang harus dibaca? Mana yang bisa pakai data BEMS yang sudah ada?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="wk" data-i="2">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(245,158,11,.1);color:#FCD34D">WS3</div>
+        <div class="wki"><h3>Energy Intelligence &amp; Performance Modeling</h3><p>Mandat: mengubah data mentah menjadi logika EnMS yang bisa dipakai</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun engine yang menerjemahkan data konsumsi menjadi analisis EnMS nyata — SEU, EnPI, baseline, deviasi, anomaly, dan peluang efisiensi yang dapat langsung ditindaklanjuti.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Energy review engine</span><span class="wt2">SEU identification</span><span class="wt2">EnPI logic</span><span class="wt2">Baseline/EnB logic</span><span class="wt2">Normalization rules</span><span class="wt2">Actual vs baseline</span><span class="wt2">Trend analysis</span><span class="wt2">Anomaly detection</span><span class="wt2">Hidden waste</span><span class="wt2">Idle load detection</span><span class="wt2">Leakage detection</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Energy performance dashboard</div><div class="woi"><div class="wod"></div>Deviasi energi per zona/aset</div><div class="woi"><div class="wod"></div>Daftar peluang efisiensi</div><div class="woi"><div class="wod"></div>Baseline model per asset/site</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Di mana pemborosan terbesar? Konsumsi ini wajar atau tidak? Target saving realistisnya berapa? Mana yang sudah melampaui batas normal?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="wk" data-i="3">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(139,92,246,.12);color:#C4B5FD">WS4</div>
+        <div class="wki"><h3>Asset Health &amp; Maintenance Intelligence</h3><p>Mandat: membuat ERSUS membaca kesehatan aset dan akurasi maintenance</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun layer yang membaca kondisi aset secara kontinu — mendeteksi over-maintenance, under-maintenance, degradasi, dan sinyal awal kegagalan sebelum failure terjadi.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Asset condition indicators</span><span class="wt2">Runtime &amp; load stress</span><span class="wt2">Over-maintenance detection</span><span class="wt2">Under-maintenance detection</span><span class="wt2">Alarm frequency analysis</span><span class="wt2">Degradation pattern</span><span class="wt2">Predictive signals</span><span class="wt2">Failure precursor</span><span class="wt2">PM vs actual condition</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Health score per aset</div><div class="woi"><div class="wod"></div>Early warning signals</div><div class="woi"><div class="wod"></div>Maintenance priority list</div><div class="woi"><div class="wod"></div>Over/under maintenance insight</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Aset mana yang mulai menurun? Mana yang terlalu sering dirawat? Mana yang justru kurang dirawat? Mana yang berisiko failure dalam 3 bulan ke depan?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="wk" data-i="4">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(16,185,129,.1);color:#6EE7B7">WS5</div>
+        <div class="wki"><h3>Optimization, Action &amp; Decision Support</h3><p>Mandat: menerjemahkan insight menjadi tindakan dan keputusan yang bisa dieksekusi</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun layer yang mengubah intelligence menjadi rekomendasi tindakan, dispatch, optimasi operasional, dan analisis kapasitas — ERSUS tidak hanya memberitahu masalah, tetapi juga mengarahkan solusinya.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Alert &amp; escalation</span><span class="wt2">Dispatch/ticketing</span><span class="wt2">Maintenance priority</span><span class="wt2">Schedule optimization</span><span class="wt2">Setpoint optimization</span><span class="wt2">Duty-standby logic</span><span class="wt2">Load balancing</span><span class="wt2">Idle shutdown logic</span><span class="wt2">Redundancy analysis</span><span class="wt2">Right-sizing analysis</span><span class="wt2">Contingency support</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Action recommendation engine</div><div class="woi"><div class="wod"></div>Optimization playbook</div><div class="woi"><div class="wod"></div>Dispatch logic</div><div class="woi"><div class="wod"></div>Right-sizing recommendation</div><div class="woi"><div class="wod"></div>Resilience recommendation</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Tindakan apa yang harus dilakukan sekarang? Apakah kapasitas existing masih tepat? Apakah backup system terlalu banyak atau terlalu sedikit?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="wk" data-i="5">
+      <div class="wkh">
+        <div class="wkb" style="background:rgba(244,63,94,.1);color:#FDA4AF">WS6</div>
+        <div class="wki"><h3>Governance, Reporting &amp; Continuous Improvement</h3><p>Mandat: menjadikan ERSUS sebagai sistem manajemen yang hidup dan terus berkembang</p></div>
+        <div class="wkc">▼</div>
+      </div>
+      <div class="wkd"><div class="wkin">
+        <div class="wkm">Membangun layer management yang memastikan ERSUS menjadi platform governance, compliance, continuous improvement, dan replikasi lintas aset Astra — bukan sekadar sistem operasional.</div>
+        <div class="wkco">
+          <div><div class="wct">Yang Dibangun</div><div class="wts"><span class="wt2">Management dashboard</span><span class="wt2">Role-based dashboard</span><span class="wt2">KPI &amp; target tracking</span><span class="wt2">Performance report</span><span class="wt2">Compliance support</span><span class="wt2">Audit trail</span><span class="wt2">Management review pack</span><span class="wt2">Corrective action tracker</span><span class="wt2">Improvement tracker</span><span class="wt2">Cross-site benchmark</span><span class="wt2">Replication framework</span></div></div>
+          <div><div class="wct">Output Sistem</div><div class="wo"><div class="woi"><div class="wod"></div>Laporan manajemen otomatis</div><div class="woi"><div class="wod"></div>Audit-ready information</div><div class="woi"><div class="wod"></div>Corrective action register</div><div class="woi"><div class="wod"></div>Portfolio benchmark antar site</div><div class="woi"><div class="wod"></div>Continuous improvement pipeline</div></div></div>
+          <div><div class="wct">Business Questions</div><div class="wqb"><strong>Pertanyaan yang Dijawab</strong><p>Apakah kita improve? Apa gap yang belum ditutup? Site mana yang paling efisien? Apa yang bisa direplikasi ke Astra Group?</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+  <div style="margin-top:22px;background:rgba(37,99,235,.06);border:1px solid var(--bb);border-radius:11px;padding:16px 20px">
+    <p style="font-size:.84rem;color:var(--ice);line-height:1.7"><strong>Untuk tim IT/development:</strong> Workstream inilah yang menjadi bahasa paling penting — karena di sinilah 17 fundamental ERSUS diterjemahkan menjadi backlog, modul build, data model, analytic logic, dan sprint definition yang bisa langsung dikerjakan.</p>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ── PAGE: STATUS & ROADMAP ── -->
+
+<div id="pg-tl" class="pg">
+  <div class="sec" style="background:var(--bg)">
+    <div class="w">
+      <div class="ey" style="color:var(--ice)">Status &amp; Progress</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:11px">Di mana ERSUS sekarang</h2>
+      <p class="sl" style="color:var(--sub);margin-bottom:36px">ERSUS saat ini (April 2026) berada di fase Pre-Development &amp; Blueprint. BEMS Phase 1 sudah live di Gedung AMDI. Arsitektur sudah didefinisikan. Langkah berikut: finalisasi blueprint → IT alignment → System Development.</p>
+      <div class="tnow">
+        <div class="tnl"><div class="tnd"></div>Posisi Saat Ini — April 2026</div>
+        <h3>Pre-Development &amp; Blueprint Phase</h3>
+        <div class="tag">
+          <div class="ta dn2"><div class="tas">✓ Selesai</div><p>BEMS Phase 1 Live — Gedung AMDI (amdibernstech.com)</p></div>
+          <div class="ta dn2"><div class="tas">✓ Selesai</div><p>ERSUS Architecture Framework didefinisikan</p></div>
+          <div class="ta dn2"><div class="tas">✓ Selesai</div><p>BEMS sebagai foundation ERSUS ditetapkan</p></div>
+          <div class="ta cr"><div class="tas">→ In Progress</div><p>Blueprint ERSUS &amp; EnMS Framework — dokumen ini</p></div>
+          <div class="ta cr"><div class="tas">→ Next Step</div><p>IT Alignment Session — brief WS1-6 ke dev team</p></div>
+          <div class="ta nx"><div class="tas">○ Upcoming</div><p>Equipment-level data gap — sub-metering kritis</p></div>
+        </div>
+      </div>
+      <div class="phs">
+        <div class="phi"><div class="phd dn2"></div><div class="phb"><div class="phm">2024–2025 · Selesai</div><h3>Strategic Context &amp; Due Diligence</h3><p>Analisis kebutuhan, strategic alignment ke Astra 2030. Keputusan: ERSUS sebagai platform terintegrasi lintas aset.</p><div class="pps"><span class="pp dn2">Strategic Awareness ✓</span><span class="pp dn2">Due Diligence ✓</span><span class="pp dn2">Business Case ✓</span></div></div></div>
+        <div class="phi"><div class="phd dn2"></div><div class="phb"><div class="phm">2025 · Selesai</div><h3>BEMS Phase 1 — Foundation Live</h3><p>BEMS live di Gedung AMDI sebagai fondasi ERSUS. Room monitoring, HVAC, energy meter, log alert, dashboard terpusat sudah berjalan.</p><div class="pps"><span class="pp dn2">BEMS Live ✓</span><span class="pp dn2">3 Lantai ✓</span><span class="pp dn2">12+ Energy Meter ✓</span></div></div></div>
+        <div class="phi"><div class="phd cr"></div><div class="phb cp"><div class="phm" style="color:var(--ice)">April 2026 · Saat Ini</div><h3>Pre-Development &amp; Blueprint</h3><p>Finalisasi blueprint ERSUS sebagai dokumen kerja untuk IT. Definisikan EnMS Intelligence layer sebagai workstream pertama. IT alignment session.</p><div class="pps"><span class="pp dn2">Architecture ✓</span><span class="pp cr">Blueprint → In Progress</span><span class="pp cr">IT Alignment → Next</span></div></div></div>
+        <div class="phi"><div class="phd nx"></div><div class="phb"><div class="phm">Q3 2026 · Berikutnya</div><h3>System Development — EnMS Intelligence Layer</h3><p>IT mulai build. WS1 dan WS2 berjalan paralel. WS3 (energy intelligence: baseline, EnPI, SEU) menjadi prioritas pertama di atas BEMS yang sudah ada.</p><div class="pps"><span class="pp">WS1 Context</span><span class="pp">WS2 Data</span><span class="pp">WS3 EnMS Intel</span></div></div></div>
+        <div class="phi"><div class="phd ft"></div><div class="phb"><div class="phm">Q4 2026 · Menyusul</div><h3>Testing &amp; UAT + Asset Health Layer</h3><p>Testing dan UAT sistem. WS4 (asset health &amp; maintenance) dan WS5 (optimization &amp; action) masuk ke build.</p><div class="pps"><span class="pp">Testing &amp; UAT</span><span class="pp">WS4 Asset Health</span><span class="pp">WS5 Optimization</span></div></div></div>
+        <div class="phi"><div class="phd ft"></div><div class="phb"><div class="phm">2026–2027 · Target</div><h3>ERSUS Phase 1 Go Live + Governance Layer</h3><p>ERSUS Phase 1 live dengan full dashboard, automated report, management review pack. WS6 aktif. Persiapan scale ke Astra Group.</p><div class="pps"><span class="pp">Go Live</span><span class="pp">WS6 Governance</span><span class="pp">Group Sharing</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--lbg)">
+    <div class="w">
+      <div class="ey" style="color:var(--blue)">Roadmap</div>
+      <h2 class="st" style="font-size:clamp(1.8rem,4vw,2.6rem);color:var(--lt);margin-bottom:11px">Roadmap menuju skala penuh</h2>
+      <p class="sl" style="color:var(--ls)">ERSUS dirancang berkembang dari fondasi EnMS di satu gedung menuju platform intelligence dan governance lintas seluruh aset Astra — mendukung target ESG dan operasional 2030.</p>
+      <div class="rg">
+        <div class="rc r1"><div class="ry">Phase 1 · 2025–2026</div><h4>Foundation &amp; Energy Profiling</h4><p>Scope, boundary, asset profile, SEU awal, data requirement. BEMS sebagai engine. Blueprint sebagai output. EnMS Intelligence layer pertama live.</p></div>
+        <div class="rc r2"><div class="ry">Phase 2 · 2026–2027</div><h4>Visibility &amp; State Awareness</h4><p>Monitoring, state visibility, baseline awal, EnPI, dan reporting dasar di atas BEMS. Go live ERSUS Phase 1. Asset health layer aktif.</p></div>
+        <div class="rc r3"><div class="ry">Phase 3 · 2027–2028</div><h4>Intelligence &amp; Optimization</h4><p>Anomaly detection, asset health insight, predictive signals, dan optimization support lintas site Astra. Strategic cluster expansion.</p></div>
+        <div class="rc r4"><div class="ry">Phase 4 · 2028–2030</div><h4>Scale &amp; Governance</h4><p>Standardisasi, cross-site replication, portfolio benchmarking, dan governance lintas Astra Group. Net-zero readiness. Astra 2030.</p></div>
+      </div>
+      <div style="margin-top:24px;background:var(--lt);border-radius:13px;padding:20px 24px">
+        <p style="font-size:.88rem;color:var(--lbg);line-height:1.75"><strong style="color:var(--sky)">Kalimat penutup:</strong> ERSUS adalah perwujudan digital dari Sistem Manajemen Energi perusahaan yang mengubah data energi, status aset, dan konteks operasi menjadi intelligence, tindakan, dan keputusan bisnis untuk menurunkan biaya, meningkatkan reliability, dan memperkuat governance lintas aset Astra.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const pg=tab.dataset.pg;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));
+    document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+    tab.classList.add('act');
+    document.getElementById('pg-'+pg).classList.add('on');
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+});
+document.querySelectorAll('.wk').forEach(card=>{
+  card.querySelector('.wkh').addEventListener('click',()=>{
+    const isOpen=card.classList.contains('op');
+    document.querySelectorAll('.wk').forEach(c=>c.classList.remove('op'));
+    if(!isOpen)card.classList.add('op');
+  });
+});
+</script>
+
+</body>
+</html>
